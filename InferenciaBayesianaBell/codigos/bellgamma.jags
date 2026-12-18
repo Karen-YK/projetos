@@ -1,0 +1,6 @@
+model {
+  theta ~ dgamma(a, b)
+  log_kernel <- soma_x * log(theta) - N * exp(theta)
+  lambda <- C - log_kernel
+  zero ~ dpois(lambda)
+}
